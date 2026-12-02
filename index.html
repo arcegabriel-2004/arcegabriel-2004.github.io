@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Arce · Portafolio de Modelado 3D y Desarrollo Web</title>
+  <meta name="description" content="Portafolio de Gabriel Arce: modelado 3D estilizado en Blender, prototipos en Unity y desarrollo web con HTML, CSS, JavaScript y Three.js.">
+  <meta name="author" content="Gabriel Arce">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111215">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gabriel Arce · Portafolio">
+  <meta property="og:description" content="Modelado 3D estilizado en Blender y desarrollo web con Three.js.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Space Grotesk (títulos), Inter (texto) y JetBrains Mono (etiquetas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Indica que JavaScript está activo (se usa para el menú en celulares) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Three.js para el visor 3D (igual que en la plantilla) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Íconos (se dibujan una vez y se reutilizan con <use>) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mando" viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 0 1 4.9 6l-.8 3.9a2.4 2.4 0 0 1-4.2 1L14.5 16h-5l-1.9 1.9a2.4 2.4 0 0 1-4.2-1L2.6 13a5 5 0 0 1 4.9-6z"/><path d="M7.5 10v3M6 11.5h3"/><path d="M15.5 11h.01M17.5 13h.01"/></symbol>
+    <symbol id="i-girar" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/><path d="M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-flecha-abajo" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-flecha-diagonal" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 2.75 20.25 7.5v9L12 21.25 3.75 16.5v-9z"/><path d="M3.75 7.5 12 12.25l8.25-4.75"/><path d="M12 12.25v9"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8.5 7.5-5 4.5 5 4.5"/><path d="m15.5 7.5 5 4.5-5 4.5"/><path d="m13.5 4.5-3 15"/></symbol>
+    <symbol id="i-web3d" viewBox="0 0 24 24"><rect x="2.75" y="3.75" width="18.5" height="16.5" rx="2.25"/><path d="M2.75 8.25h18.5"/><path d="m12 10.75 3.5 2v3.75L12 18.5l-3.5-2v-3.75z"/><path d="M8.5 12.75 12 14.75l3.5-2M12 14.75v3.75"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.25"/><path d="m3.5 6.5 8.5 6.25 8.5-6.25"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9"/><path d="M17.5 9.5c0 4.5-5 4-9.6 7.6"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ==========================================
+       CABECERA Y MENÚ
+       ========================================== -->
+  <header class="cabecera" id="cabecera">
+    <div class="contenedor cabecera__barra">
+      <a class="marca" href="#inicio" aria-label="Gabriel Arce, ir al inicio">
+        <svg class="marca__icono" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M10 4h12l6 8-12 16L4 12z" fill="#1f8f86"/>
+          <path d="M10 4h12l6 8H4z" fill="#5fd4c4"/>
+          <path d="M10 4h12l-3 8h-6z" fill="#a3ece2"/>
+          <path d="M13 12h6l-3 16z" fill="#3fbfb1"/>
+        </svg>
+        <span>Gabriel Arce</span>
+      </a>
+
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__icono" aria-hidden="true"></span>
+        Menú
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+        <ul class="menu__lista">
+          <li><a class="menu__enlace" href="#sobre-mi">Sobre mí</a></li>
+          <li><a class="menu__enlace" href="#habilidades">Habilidades</a></li>
+          <li><a class="menu__enlace" href="#proyectos">Proyectos</a></li>
+          <li><a class="menu__enlace menu__enlace--destacado" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==========================================
+         INICIO
+         ========================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="contenedor hero__grid">
+
+        <div class="hero__texto">
+          <p class="antetitulo">Portafolio · Modelado 3D y Desarrollo Web</p>
+          <h1 class="hero__titulo" id="hero-titulo">Gabriel <span class="resaltado">Arce</span></h1>
+          <p class="hero__bajada">Modelo armas y objetos estilizados en Blender y los llevo a la web para que puedas girarlos y verlos desde todos sus ángulos.</p>
+
+          <div class="hero__acciones">
+            <a class="boton boton--primario" href="#proyectos">
+              Ver proyectos
+              <svg class="icono" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+            </a>
+            <a class="boton boton--secundario" href="#contacto">Contáctame</a>
+          </div>
+
+          <ul class="hero__datos" aria-label="Resumen del portafolio">
+            <li><strong>02</strong> Modelos 3D</li>
+            <li><strong>04</strong> Renders</li>
+            <li><strong>01</strong> Sitio web</li>
+          </ul>
+        </div>
+
+        <!-- VISOR 3D (viene de la plantilla). Los modelos se configuran en script.js -->
+        <figure class="visor encuadre">
+          <figcaption class="visor__barra">
+            <span class="visor__etiqueta">Visor 3D</span>
+            <span class="visor__ayuda">
+              <svg class="icono" aria-hidden="true"><use href="#i-girar"/></svg>
+              <span class="visor__ayuda-texto">Arrastra para girar</span>
+            </span>
+          </figcaption>
+          <div class="visor__piso" aria-hidden="true"></div>
+          <!-- Contenedor de la plantilla: aquí Three.js dibuja el modelo -->
+          <div id="viewport-container" class="viewport-container"></div>
+          <p class="visor__estado" data-visor-estado role="status">Cargando modelo 3D…</p>
+          <div class="visor__selector" data-visor-selector role="group" aria-label="Elegir modelo 3D" hidden></div>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         01 · SOBRE MÍ
+         ========================================== -->
+    <section class="seccion" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="contenedor sobre-mi">
+
+        <figure class="marco marco--panoramico sobre-mi__foto revelar">
+          <div class="marco__lienzo encuadre">
+            <img src="img/inventario-unity.jpg" alt="Captura del prototipo de inventario RPG en Unity: la pantalla «Armería del Pueblo» con un catálogo de diez objetos en pixel art (armas, armaduras, un anillo y pociones, cada uno con su tipo, precio en oro, peso y poder) y el inventario con seis de ellos agregados" width="1456" height="819" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="marco__pie"><span>Unity · C#</span> Prototipo de inventario RPG «Armería del Pueblo»</figcaption>
+        </figure>
+
+        <div class="sobre-mi__texto revelar" style="--retraso: 1">
+          <p class="indice">01 — Sobre mí</p>
+          <h2 class="seccion__titulo" id="sobre-mi-titulo">Le doy forma a las ideas, polígono a polígono</h2>
+          <p>Hola, soy <strong>Gabriel Arce</strong>, estudiante y modelador 3D. Creo objetos con personalidad —armas, props y piezas que podrían vivir dentro de un videojuego— y los llevo desde las formas básicas hasta el render final.</p>
+          <p>Modelo, texturizo y renderizo en <strong>Blender</strong>, y también programo en <strong>Unity</strong> con C#, como en mi prototipo de inventario RPG: un catálogo de objetos que se agregan y quitan del inventario, con guardado en JSON. Además estoy aprendiendo <strong>desarrollo web</strong> para que mis modelos se puedan explorar en el navegador.</p>
+
+          <dl class="ficha ficha--doble">
+            <div>
+              <dt>Enfoque</dt>
+              <dd>Modelado 3D estilizado y props</dd>
+            </div>
+            <div>
+              <dt>Software 3D</dt>
+              <dd>Blender</dd>
+            </div>
+            <div>
+              <dt>Motor de juego</dt>
+              <dd>Unity con C#</dd>
+            </div>
+            <div>
+              <dt>Desarrollo web</dt>
+              <dd>HTML, CSS, JavaScript y Three.js</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         02 · HABILIDADES
+         ========================================== -->
+    <section class="seccion seccion--alterna" id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <p class="indice">02 — Habilidades</p>
+          <h2 class="seccion__titulo" id="habilidades-titulo">Lo que sé hacer</h2>
+          <p class="seccion__intro">Combino el modelado 3D con la programación: modelo y renderizo en Blender, llevo los modelos a la web con Three.js y programo sistemas de juego en Unity.</p>
+        </header>
+
+        <ul class="habilidades">
+          <li class="tarjeta revelar">
+            <span class="tarjeta__icono"><svg class="icono" aria-hidden="true"><use href="#i-cubo"/></svg></span>
+            <h3>Modelado 3D</h3>
+            <p>Construyo cada modelo desde formas simples hasta lograr una silueta clara; luego preparo las UV, pinto las texturas y armo luces y cámaras para el render.</p>
+            <ul class="etiquetas" aria-label="Herramientas y técnicas">
+              <li>Blender</li>
+              <li>Modelado poligonal</li>
+              <li>UV</li>
+              <li>Texturas pintadas</li>
+              <li>Render</li>
+            </ul>
+          </li>
+
+          <li class="tarjeta revelar" style="--retraso: 1">
+            <span class="tarjeta__icono"><svg class="icono" aria-hidden="true"><use href="#i-codigo"/></svg></span>
+            <h3>Desarrollo web</h3>
+            <p>Maqueto sitios con HTML semántico y CSS moderno (Flexbox, Grid y variables), pensados para verse bien en el computador y en el celular.</p>
+            <ul class="etiquetas" aria-label="Herramientas y técnicas">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Responsive</li>
+            </ul>
+          </li>
+
+          <li class="tarjeta revelar" style="--retraso: 2">
+            <span class="tarjeta__icono"><svg class="icono" aria-hidden="true"><use href="#i-web3d"/></svg></span>
+            <h3>3D en la web</h3>
+            <p>Integro modelos .glb en el navegador con Three.js: carga del archivo, iluminación de la escena y controles para girarlos con el mouse o con el dedo.</p>
+            <ul class="etiquetas" aria-label="Herramientas y técnicas">
+              <li>Three.js</li>
+              <li>glTF / GLB</li>
+              <li>WebGL</li>
+            </ul>
+          </li>
+
+          <li class="tarjeta revelar" style="--retraso: 3">
+            <span class="tarjeta__icono"><svg class="icono" aria-hidden="true"><use href="#i-mando"/></svg></span>
+            <h3>Unity</h3>
+            <p>Programo sistemas de juego en C#, como mi prototipo de inventario RPG: catálogo de objetos, interfaz que se arma por código y guardado en JSON.</p>
+            <ul class="etiquetas" aria-label="Herramientas y técnicas">
+              <li>Unity</li>
+              <li>C#</li>
+              <li>UI</li>
+              <li>JSON</li>
+            </ul>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         03 · PROYECTOS
+         ========================================== -->
+    <section class="seccion" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <p class="indice">03 — Proyectos</p>
+          <h2 class="seccion__titulo" id="proyectos-titulo">Trabajos seleccionados</h2>
+          <p class="seccion__intro">Dos armas modeladas, texturizadas y renderizadas en Blender, más el sitio web que estás recorriendo ahora mismo.</p>
+        </header>
+
+        <div class="proyectos">
+
+          <!-- PROYECTO 01 · ESPADA -->
+          <article class="proyecto revelar" aria-labelledby="proyecto-espada">
+            <div class="proyecto__galeria">
+              <figure class="marco marco--cuadrado proyecto__principal">
+                <div class="marco__lienzo encuadre">
+                  <img src="img/espada-render-1.jpg" alt="Render de la espada de cristal apoyada en diagonal: hoja turquesa translúcida, guarda de bronce en forma de anillo y empuñadura azul" width="1200" height="1200" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="marco__pie"><span>R-01</span> Render principal</figcaption>
+              </figure>
+
+              <figure class="marco marco--panoramico proyecto__lamina">
+                <div class="marco__lienzo encuadre">
+                  <img src="img/espada-render-2.jpg" alt="Lámina con tres vistas de la espada de cristal: perfil, frente y tres cuartos" width="1920" height="1080" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="marco__pie"><span>R-02</span> Lámina de vistas: perfil, frente y tres cuartos</figcaption>
+              </figure>
+            </div>
+
+            <div class="proyecto__info">
+              <div class="proyecto__texto">
+                <p class="proyecto__numero">Proyecto 01 · Arma</p>
+                <h3 class="proyecto__titulo" id="proyecto-espada">Espada de cristal</h3>
+                <p>Una espada estilizada de hoja ancha y translúcida en tonos turquesa, que se abre en la punta como un cristal tallado. La guarda es un anillo de bronce con dos púas de cristal y la empuñadura va envuelta en cuero azul. El desafío fue lograr una silueta reconocible a primera vista y un contraste claro entre el brillo frío del cristal y la calidez del metal y el cuero.</p>
+              </div>
+
+              <div class="proyecto__datos">
+                <dl class="ficha ficha--compacta">
+                  <div>
+                    <dt>Software</dt>
+                    <dd>Blender</dd>
+                  </div>
+                  <div>
+                    <dt>Proceso</dt>
+                    <dd>Modelado, UV, texturizado y render</dd>
+                  </div>
+                  <div>
+                    <dt>Entregables</dt>
+                    <dd>Render principal y lámina con tres vistas</dd>
+                  </div>
+                </dl>
+                <ul class="etiquetas" aria-label="Etiquetas del proyecto">
+                  <li>Modelado 3D</li>
+                  <li>Texturizado</li>
+                  <li>Render</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 02 · ARCABUZ -->
+          <article class="proyecto proyecto--invertido revelar" aria-labelledby="proyecto-arcabuz">
+            <div class="proyecto__galeria">
+              <figure class="marco marco--cuadrado proyecto__principal">
+                <div class="marco__lienzo encuadre">
+                  <img src="img/arcabuz-render-1.jpg" alt="Render del arcabuz en diagonal: culata de madera anaranjada con tallados en espiral, cañón negro y mecanismo plateado" width="1200" height="1200" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="marco__pie"><span>R-01</span> Render principal</figcaption>
+              </figure>
+
+              <figure class="marco marco--panoramico proyecto__lamina">
+                <div class="marco__lienzo encuadre">
+                  <img src="img/arcabuz-render-2.jpg" alt="Lámina con tres vistas del arcabuz: ambos costados y vista inferior" width="1920" height="1080" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="marco__pie"><span>R-02</span> Lámina de vistas: ambos costados y vista inferior</figcaption>
+              </figure>
+            </div>
+
+            <div class="proyecto__info">
+              <div class="proyecto__texto">
+                <p class="proyecto__numero">Proyecto 02 · Arma</p>
+                <h3 class="proyecto__titulo" id="proyecto-arcabuz">Arcabuz tallado</h3>
+                <p>Un arma de fuego de época con la culata de madera decorada con tallados en espiral, motivos vegetales y rombos. El cañón es de metal negro pulido y el mecanismo combina piezas plateadas con un guardamonte dorado. Aquí el foco estuvo en el detalle de superficie: los ornamentos le dan carácter a una forma que, sin ellos, sería muy simple.</p>
+              </div>
+
+              <div class="proyecto__datos">
+                <dl class="ficha ficha--compacta">
+                  <div>
+                    <dt>Software</dt>
+                    <dd>Blender</dd>
+                  </div>
+                  <div>
+                    <dt>Proceso</dt>
+                    <dd>Modelado, UV, texturizado y render</dd>
+                  </div>
+                  <div>
+                    <dt>Entregables</dt>
+                    <dd>Render principal y lámina con tres vistas</dd>
+                  </div>
+                </dl>
+                <ul class="etiquetas" aria-label="Etiquetas del proyecto">
+                  <li>Modelado 3D</li>
+                  <li>Texturizado</li>
+                  <li>Render</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 03 · ESTE SITIO WEB -->
+          <article class="proyecto-web revelar" aria-labelledby="proyecto-web">
+            <div class="proyecto-web__info">
+              <p class="proyecto__numero">Proyecto 03 · Web</p>
+              <h3 class="proyecto__titulo" id="proyecto-web">Este portafolio</h3>
+              <p>Lo construí a partir de la plantilla de visor 3D del curso de Desarrollo Web y le di identidad propia: la paleta nace de mis renders, con el turquesa de la espada y el cobre del arcabuz. Usa HTML semántico, CSS sin frameworks y Three.js para girar modelos 3D en tiempo real, se adapta a celulares y está publicado en GitHub Pages.</p>
+              <ul class="etiquetas" aria-label="Tecnologías del proyecto">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Three.js</li>
+                <li>GitHub Pages</li>
+              </ul>
+              <a class="enlace-flecha" href="https://github.com/arcegabriel-2004/arcegabriel-2004.github.io" target="_blank" rel="noopener">
+                Ver el código en GitHub
+                <svg class="icono" aria-hidden="true"><use href="#i-flecha-diagonal"/></svg>
+              </a>
+            </div>
+
+<pre class="codigo" aria-label="Fragmento del código del visor 3D"><code><span class="c-com">// script.js · carga y encuadre del modelo</span>
+<span class="c-pal">const</span> loader = <span class="c-pal">new</span> <span class="c-fun">GLTFLoader</span>();
+
+loader.<span class="c-fun">load</span>(ruta, (gltf) =&gt; {
+  <span class="c-pal">const</span> model = gltf.scene;
+  scene.<span class="c-fun">add</span>(model);
+  <span class="c-fun">encuadrarCamara</span>();
+});</code></pre>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         04 · CONTACTO
+         ========================================== -->
+    <section class="seccion contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor">
+        <div class="contacto__caja revelar">
+          <div class="contacto__intro">
+            <p class="indice">04 — Contacto</p>
+            <h2 class="contacto__titulo" id="contacto-titulo">¿Conversamos?</h2>
+            <p class="contacto__texto">Si te interesa mi trabajo, tienes una idea para un proyecto o quieres darme feedback sobre mis modelos, escríbeme. Respondo a la brevedad.</p>
+          </div>
+
+          <ul class="contacto__lista">
+            <li>
+              <a class="contacto__enlace" href="mailto:arcegabriel@pregrado.ubo.cl">
+                <span class="contacto__icono"><svg class="icono" aria-hidden="true"><use href="#i-correo"/></svg></span>
+                <span class="contacto__textos">
+                  <strong>Correo</strong>
+                  <span class="contacto__dato">arcegabriel@<wbr>pregrado.ubo.cl</span>
+                </span>
+                <svg class="icono contacto__flecha" aria-hidden="true"><use href="#i-flecha-diagonal"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="contacto__enlace" href="https://github.com/arcegabriel-2004" target="_blank" rel="noopener">
+                <span class="contacto__icono"><svg class="icono" aria-hidden="true"><use href="#i-repo"/></svg></span>
+                <span class="contacto__textos">
+                  <strong>GitHub</strong>
+                  <span class="contacto__dato">github.com/<wbr>arcegabriel-2004</span>
+                </span>
+                <svg class="icono contacto__flecha" aria-hidden="true"><use href="#i-flecha-diagonal"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       PIE DE PÁGINA
+       ========================================== -->
+  <footer class="pie">
+    <div class="contenedor pie__barra">
+      <p>© 2026 Gabriel Arce</p>
+      <p>Diseñado y programado con HTML, CSS, JavaScript y Three.js.</p>
+      <a class="pie__arriba" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="menu.js" defer></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
